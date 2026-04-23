@@ -1,0 +1,74 @@
+/* ═══════════════════ Plant Paradise ═══════════════════ */
+.plant-game-container { min-height: 100vh; background: linear-gradient(135deg, #064e3b, #047857, #10b981); padding: var(--space-6); }
+
+.game-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: var(--space-6); color: white; flex-wrap: wrap; gap: var(--space-4);
+}
+
+.game-header h1 { color: white; font-size: var(--text-2xl); margin: 0; }
+.game-header .back-btn { background: rgba(255,255,255,0.15); color: white; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); font-weight: 600; font-size: var(--text-sm); border: 1px solid rgba(255,255,255,0.2); }
+.game-header .back-btn:hover { background: rgba(255,255,255,0.25); }
+
+.health-bar-section { max-width: 500px; margin: 0 auto var(--space-6); text-align: center; }
+.health-label { color: rgba(255,255,255,0.8); font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-2); display: block; }
+.health-bar { height: 14px; background: rgba(255,255,255,0.1); border-radius: var(--radius-full); overflow: hidden; }
+.health-fill { height: 100%; border-radius: var(--radius-full); transition: all 0.5s var(--ease-out); }
+
+.plant-display { text-align: center; font-size: 5rem; margin-bottom: var(--space-6); animation: float 3s ease-in-out infinite; }
+
+.stage-card {
+  max-width: 600px; margin: 0 auto;
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-2xl);
+  padding: var(--space-8); color: white;
+  animation: scaleIn 0.4s var(--ease-out);
+}
+
+.stage-card h2 { color: white; font-size: var(--text-xl); margin-bottom: var(--space-4); }
+
+.plant-options { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.plant-option {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+  padding: var(--space-4); border-radius: var(--radius-lg); color: white;
+  font-weight: 600; font-size: var(--text-base); text-align: left;
+  transition: all var(--duration-base) var(--ease-out);
+}
+
+.plant-option:hover { background: rgba(255,255,255,0.18); transform: translateX(6px); }
+
+.explanation {
+  margin-top: var(--space-5); padding: var(--space-5);
+  background: rgba(255,255,255,0.06); border-radius: var(--radius-lg);
+  animation: fadeIn 0.3s var(--ease-out);
+}
+
+.explanation.good { border-left: 4px solid var(--success); }
+.explanation.bad { border-left: 4px solid var(--error); }
+.explanation h3 { color: white; margin-bottom: var(--space-2); }
+.explanation p { color: rgba(255,255,255,0.8); font-size: var(--text-sm); line-height: 1.6; }
+.explanation .next-btn { margin-top: var(--space-4); background: rgba(255,255,255,0.2); color: white; padding: var(--space-3); border-radius: var(--radius-full); font-weight: 700; width: 100%; }
+
+/* ─── Game Over ──────────────── */
+.plant-game-over {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #064e3b, #10b981); padding: var(--space-6);
+}
+
+.plant-game-over .complete-card {
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-2xl);
+  padding: var(--space-10); text-align: center; color: white; max-width: 420px;
+  animation: scaleIn 0.5s var(--ease-spring);
+}
+
+.plant-game-over .result-icon { font-size: 4rem; margin-bottom: var(--space-4); animation: celebrate 1s var(--ease-spring); }
+.plant-game-over h1 { color: white; margin-bottom: var(--space-4); }
+.result-message h2 { color: white; font-size: var(--text-xl); margin-bottom: var(--space-2); }
+.result-message p { opacity: 0.8; font-size: var(--text-sm); }
+
+.game-actions { display: flex; gap: var(--space-4); justify-content: center; margin-top: var(--space-6); }
+.play-again-btn { background: linear-gradient(135deg, var(--primary-400), var(--primary-500)); color: white; padding: var(--space-3) var(--space-6); border-radius: var(--radius-full); font-weight: 700; }
+.play-again-btn:hover { transform: translateY(-2px); }
+.nav-btn { background: rgba(255,255,255,0.15); color: white; padding: var(--space-3) var(--space-6); border-radius: var(--radius-full); font-weight: 600; border: 1px solid rgba(255,255,255,0.2); }

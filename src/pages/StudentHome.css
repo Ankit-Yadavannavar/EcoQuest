@@ -1,0 +1,225 @@
+/* ═══════════════════ Student Home — Premium ═══════════════════ */
+
+.student-home {
+  background: var(--bg-body);
+  padding: 28px 32px;
+  flex: 1;
+}
+
+/* ─── Hero ─────────────────────────────────────────────────────── */
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #064e3b, #059669);
+  border-radius: var(--radius-2xl);
+  padding: 40px 48px;
+  margin-bottom: 28px;
+  color: white;
+  animation: slideUp 0.6s var(--ease-out);
+}
+
+.greeting-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.hero-text h1 {
+  color: white;
+  font-size: var(--text-3xl);
+  margin-bottom: 8px;
+}
+
+.hero-text p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--text-base);
+}
+
+.hero-mascot {
+  font-size: 5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ─── Eco Tip ──────────────────────────────────────────────────── */
+.eco-tip-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #dcfce7, #f0fdf4); /* Soft green background */
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  margin-bottom: 28px;
+  animation: fadeIn 0.6s ease 0.1s both;
+}
+
+.tip-icon {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+.tip-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: #166534; /* Darker green for contrast */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tip-content p {
+  color: #14532d; /* Very dark green for high contrast */
+  font-size: var(--text-sm);
+  margin-top: 4px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ─── Quick Actions ────────────────────────────────────────────── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.action-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-spring);
+  animation: fadeIn 0.5s ease both;
+}
+
+.action-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+.action-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.action-card h3 {
+  font-size: var(--text-base);
+  color: var(--neutral-800);
+  margin-bottom: 4px;
+}
+
+.action-card p {
+  font-size: var(--text-xs);
+  color: var(--neutral-500);
+}
+
+/* ─── Featured Games ───────────────────────────────────────────── */
+.featured-section {
+  margin-bottom: 28px;
+}
+
+.featured-section h2 {
+  font-size: var(--text-xl);
+  margin-bottom: 16px;
+}
+
+.featured-games {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.game-preview:hover {
+  transform: translateX(6px);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-card-hover);
+}
+
+.game-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.game-info h4 {
+  font-size: var(--text-base);
+  color: var(--neutral-800);
+  margin-bottom: 2px;
+}
+
+.game-info p {
+  font-size: var(--text-xs);
+  color: var(--neutral-500);
+}
+
+.play-arrow {
+  margin-left: auto;
+  font-size: 1.2rem;
+  color: var(--primary-500);
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.game-preview:hover .play-arrow {
+  transform: translateX(4px);
+}
+
+/* ─── Dashboard Link ───────────────────────────────────────────── */
+.dashboard-link {
+  text-align: center;
+}
+
+.dashboard-btn {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  color: white;
+  padding: 14px 40px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-base);
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+  transition: all 0.3s var(--ease-spring);
+}
+
+.dashboard-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .student-home {
+    padding: 20px 16px;
+  }
+
+  .home-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 24px;
+  }
+
+  .hero-mascot {
+    font-size: 3rem;
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

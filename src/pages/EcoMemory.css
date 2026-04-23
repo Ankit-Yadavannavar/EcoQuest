@@ -1,0 +1,210 @@
+/* ═══════════════════ Eco Memory Game ═══════════════════ */
+.eco-memory-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #064e3b, #047857, #059669);
+  padding: var(--space-8);
+}
+
+.memory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  color: white;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.memory-header h1 {
+  color: white;
+  font-size: var(--text-2xl);
+}
+
+.memory-header .back-btn {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.memory-header .back-btn:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.memory-stats {
+  display: flex;
+  gap: var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.fact-banner {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-5);
+  color: white;
+  text-align: center;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  animation: fadeIn 0.3s var(--ease-out);
+}
+
+.fact-emoji { font-size: var(--text-xl); }
+
+.cards-grid {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s var(--ease-spring);
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.memory-card.flipped .card-inner,
+.memory-card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  font-size: 2.5rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.08));
+  border: 2px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+}
+
+.card-back {
+  background: rgba(255,255,255,0.95);
+  border: 2px solid rgba(255,255,255,0.3);
+  transform: rotateY(180deg);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.memory-card.matched .card-back {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  animation: celebrate 0.5s var(--ease-spring);
+  border-color: var(--primary-400);
+}
+
+/* ─── Win Screen ──────────────────────────────────── */
+.eco-memory-complete {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #064e3b, #047857);
+  padding: var(--space-6);
+}
+
+.complete-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10);
+  text-align: center;
+  color: white;
+  max-width: 400px;
+  animation: scaleIn 0.5s var(--ease-spring);
+}
+
+.celebration {
+  font-size: 4rem;
+  animation: celebrate 1s var(--ease-spring) infinite;
+}
+
+.complete-card h1 {
+  color: white;
+  margin: var(--space-4) 0;
+}
+
+.stars {
+  font-size: 2rem;
+  letter-spacing: 4px;
+  margin-bottom: var(--space-6);
+}
+
+.final-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.final-stats .stat {
+  text-align: center;
+}
+
+.final-stats .stat span {
+  display: block;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.final-stats .stat small {
+  font-size: var(--text-xs);
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.complete-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+.play-again-btn {
+  background: linear-gradient(135deg, var(--primary-400), var(--primary-500));
+  color: white;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+}
+
+.play-again-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16,185,129,0.4);
+}
+
+.complete-actions .back-btn {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+@media (max-width: 480px) {
+  .cards-grid { gap: var(--space-2); }
+  .card-front, .card-back { font-size: 1.5rem; border-radius: var(--radius-md); }
+}

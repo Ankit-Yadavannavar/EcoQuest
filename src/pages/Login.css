@@ -1,0 +1,220 @@
+/* ─── Login Container ─────────────────────────────────── */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f4c3a 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Eco Particles ──────────────────────────────────── */
+.eco-particles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.particle { position: absolute; font-size: 1.5rem; animation: float 6s ease-in-out infinite; opacity: 0.3; }
+.p1 { top: 15%; left: 8%; animation-delay: 0s; }
+.p2 { top: 25%; right: 12%; animation-delay: 1.5s; }
+.p3 { bottom: 20%; left: 20%; animation-delay: 3s; }
+.p4 { bottom: 35%; right: 8%; animation-delay: 4.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(10deg); }
+}
+
+/* ─── Login Card ─────────────────────────────────────── */
+.login-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+  padding: 35px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  transition: max-width 0.3s ease;
+}
+
+.login-card.register-mode {
+  max-width: 500px;
+}
+
+/* ─── Header ─────────────────────────────────────────── */
+.login-header { text-align: center; margin-bottom: 25px; }
+.logo-icon { font-size: 3rem; margin-bottom: 8px; animation: bounce 2s ease infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.login-header h1 { font-size: 2rem; color: #e2e8f0; margin-bottom: 4px; }
+.login-header p { color: #94a3b8; font-size: 0.9rem; }
+
+/* ─── Toggle Buttons ─────────────────────────────────── */
+.toggle-buttons { display: flex; gap: 6px; margin-bottom: 20px; background: rgba(255,255,255,0.04); border-radius: 12px; padding: 4px; }
+.toggle-buttons button {
+  flex: 1; padding: 10px; border: none; background: transparent;
+  color: #94a3b8; border-radius: 10px; cursor: pointer; font-weight: 600;
+  font-size: 0.95rem; transition: all 0.25s;
+}
+.toggle-buttons button.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* ─── Messages ───────────────────────────────────────── */
+.message { padding: 12px 16px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9rem; }
+.error-message { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #f87171; }
+.success-message { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25); color: #34d399; }
+
+/* ─── Form ───────────────────────────────────────────── */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
+.form-group input, .form-group select {
+  width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+  color: #e2e8f0; font-size: 0.95rem; transition: all 0.2s;
+  box-sizing: border-box;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none; border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+}
+.form-group input::placeholder { color: #64748b; }
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #162032 inset;
+  -webkit-text-fill-color: #e2e8f0;
+  border-color: rgba(255,255,255,0.15);
+}
+.form-group select option { background: #1e293b; color: #e2e8f0; }
+.form-hint { font-size: 0.8rem; color: #f59e0b; margin-top: 4px; display: block; }
+
+.submit-btn {
+  width: 100%; padding: 14px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white; font-size: 1rem; font-weight: 700; cursor: pointer;
+  transition: all 0.25s; margin-top: 8px;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16,185,129,0.4);
+}
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+.forgot-link:hover { color: #34d399; }
+
+.loading-spinner { display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+/* ─── Step Indicator ─────────────────────────────────── */
+.step-indicator { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; }
+.step-dot {
+  width: 32px; height: 32px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;
+  background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.1); color: #64748b;
+  transition: all 0.3s;
+}
+.step-dot.active { background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399; }
+.step-dot.current { background: #10b981; border-color: #10b981; color: white; box-shadow: 0 0 12px rgba(16,185,129,0.4); }
+
+.step-content { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.step-title { text-align: center; font-size: 1.1rem; color: #e2e8f0; margin-bottom: 18px; }
+
+.back-step-btn {
+  background: none; border: none; color: #94a3b8; cursor: pointer;
+  font-size: 0.85rem; margin-bottom: 10px; padding: 4px 8px;
+  transition: color 0.2s;
+}
+.back-step-btn:hover { color: #e2e8f0; }
+
+/* ─── Role Cards ─────────────────────────────────────── */
+.role-cards { display: flex; flex-direction: column; gap: 10px; }
+.role-card {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; cursor: pointer; transition: all 0.25s;
+  min-height: 72px;
+}
+.role-card:hover {
+  background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.35);
+  transform: translateX(5px) scale(1.01);
+  box-shadow: 0 4px 16px rgba(16,185,129,0.1);
+}
+.role-emoji { font-size: 2rem; flex-shrink: 0; }
+.role-card-text { flex: 1; }
+.role-card h4 { font-size: 1rem; color: #e2e8f0; margin-bottom: 2px; }
+.role-card p { font-size: 0.8rem; color: #94a3b8; line-height: 1.4; }
+
+/* ─── Grade Selection ────────────────────────────────── */
+.grade-section { margin-bottom: 18px; }
+.grade-category { font-size: 0.9rem; color: #94a3b8; margin-bottom: 10px; }
+.grade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.grade-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 14px 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; cursor: pointer; transition: all 0.2s; color: #e2e8f0;
+}
+.grade-btn:hover { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); transform: translateY(-2px); }
+.grade-btn.puc { border-color: rgba(239,68,68,0.2); }
+.grade-btn.puc:hover { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.4); }
+.grade-num { font-size: 1.5rem; font-weight: 800; }
+.grade-label { font-size: 0.75rem; color: #94a3b8; }
+
+/* ─── School Selection ───────────────────────────────── */
+.school-search {
+  width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+  color: #e2e8f0; font-size: 0.9rem; margin-bottom: 12px; box-sizing: border-box;
+}
+.school-search:focus { outline: none; border-color: #10b981; }
+.school-search::placeholder { color: #64748b; }
+
+.loading-text { text-align: center; color: #94a3b8; font-size: 0.9rem; padding: 20px 0; }
+
+.school-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.school-list::-webkit-scrollbar { width: 4px; }
+.school-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+.school-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; cursor: pointer; transition: all 0.2s;
+}
+.school-item:hover { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.2); }
+.school-type-icon { font-size: 1.5rem; }
+.school-details { flex: 1; }
+.school-name { display: block; font-size: 0.9rem; color: #e2e8f0; font-weight: 500; }
+.school-district { font-size: 0.75rem; color: #64748b; }
+.school-arrow { color: #64748b; font-size: 1.1rem; }
+
+/* ─── Selected Summary ───────────────────────────────── */
+.selected-summary {
+  display: flex; gap: 10px; justify-content: center;
+  margin-bottom: 15px; font-size: 0.85rem; color: #34d399;
+  padding: 8px; background: rgba(16,185,129,0.08);
+  border-radius: 8px;
+}
+
+@media (max-width: 500px) {
+  .login-card { padding: 25px 20px; margin: 10px; }
+  .grade-grid { grid-template-columns: repeat(2, 1fr); }
+  .role-cards { gap: 8px; }
+}
