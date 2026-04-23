@@ -115,7 +115,8 @@ To immediately grant yourself Superadmin access without having to wait in the ap
 cd backend
 node createAdmin.js
 ```
-*(Default Superadmin Login: `superadmin@ecoquest.com` / `superadmin123`)*
+*(Default Superadmin Login: Platform Owner Login Credentials
+
 
 ---
 
