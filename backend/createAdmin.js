@@ -22,8 +22,8 @@ async function createSuperAdmin() {
     // Create super admin (platform owner)
     const superAdmin = await User.create({
       name: 'EcoQuest Platform Owner',
-      email: 'superadmin@ecoquest.in',
-      password: 'superadmin123',
+      email: 'SuperAdmin Email',
+      password: 'Password',
       role: 'superadmin',
       approvalStatus: 'approved'
     });
